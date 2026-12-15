@@ -1,11 +1,15 @@
-<h1 align="center">six-axis-ik</h1>
+<h1 align="center">arm-kinematics</h1>
 
 <p align="center">
-  <strong>纯Python实现的六轴工业机器人正/逆运动学，快速、精确。</strong>
+  <strong>纯Python实现的六轴工业机器人正、逆运动学。</strong>
 </p>
 
 <p align="center">
   指数积(POE)正运动学 · 解析初值+数值IK · 返回全部IK分支 · 处理KUKA控制器关节角约定。
+</p>
+
+<p align="center">
+  适合需要在自己的脚本里做逆运动学（规划、优化、批量仿真），又不想依赖RoboDK或控制器的机器人方向学生和工程师。
 </p>
 
 <p align="center">
@@ -31,11 +35,11 @@
 
 ```bash
 pip install numpy scipy
-git clone https://github.com/Rtiming/six-axis-ik.git
-cd six-axis-ik
+git clone https://github.com/Rtiming/arm-kinematics.git
+cd arm-kinematics
 ```
 
-也可直接把six_axis_ik/包拷进你的项目（仓库自带pyproject.toml，可pip install -e .）。
+也可以运行`pip install -e .`安装，或直接把`six_axis_ik/`包拷进你的项目。Python导入名是`six_axis_ik`。
 
 ---
 
@@ -100,6 +104,10 @@ LOCAL_HOME_FLANGE_MATRIX：全零关节角时法兰在基坐标系下的4x4位�
 pip install pytest
 python -m pytest tests/ -q
 ```
+
+## 项目状态
+
+0.1.0版，2026年6月首次公开。测试在示例机械臂上做正解到逆解的往返校验，不需要硬件。`config.py`里的示例模型是通用机械臂，不对应某款商用机器人。仓库于2026年12月由`six-axis-ik`改名而来，Python导入名`six_axis_ik`不变。更新记录见[CHANGELOG.md](CHANGELOG.md)，参与方式见[CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 许可
 

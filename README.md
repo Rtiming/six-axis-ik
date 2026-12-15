@@ -1,7 +1,7 @@
-<h1 align="center">six-axis-ik</h1>
+<h1 align="center">arm-kinematics</h1>
 
 <p align="center">
-  <strong>Fast, exact inverse &amp; forward kinematics for any 6-axis industrial robot — in pure Python.</strong>
+  <strong>Forward and inverse kinematics for 6-axis industrial robots, in pure Python.</strong>
 </p>
 
 <p align="center">
@@ -9,6 +9,11 @@
 </p>
 
 <p align="center">
+  For robotics students and engineers who need IK inside their own scripts (planning, optimisation, batch simulation) without RoboDK or a controller in the loop.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-0.1.0-orange.svg" alt="Version 0.1.0">
   <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License">
   <img src="https://img.shields.io/badge/python-3.8%2B-blue.svg" alt="Python 3.8+">
   <img src="https://img.shields.io/badge/deps-numpy%20%2B%20scipy-orange.svg" alt="numpy + scipy">
@@ -38,11 +43,12 @@ It depends only on `numpy` and `scipy`, runs with **no hardware and no RoboDK**,
 
 ```bash
 pip install numpy scipy
-git clone https://github.com/Rtiming/six-axis-ik.git
-cd six-axis-ik
+git clone https://github.com/Rtiming/arm-kinematics.git
+cd arm-kinematics
+pip install -e .
 ```
 
-Or drop the `six_axis_ik/` package into your project. (A `pyproject.toml` is included for `pip install -e .`.)
+Or drop the `six_axis_ik/` package into your project. The import name is `six_axis_ik`.
 
 ---
 
@@ -133,6 +139,10 @@ python -m pytest tests/ -q
 
 - The package is the kinematics layer only. Higher-level concerns (path planning, collision checking, branch-selection *policy*) are intentionally left to the caller.
 - Inline implementation comments are bilingual (English / Chinese); all public APIs and docs are English.
+
+## Status
+
+Version 0.1.0, first public release (June 2026). The tests run FK→IK round trips on the example arm and need no hardware. The example model in `config.py` is a generic arm, not a specific commercial robot. The repository was renamed from `six-axis-ik` in December 2026; the import name did not change. See [CHANGELOG.md](CHANGELOG.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

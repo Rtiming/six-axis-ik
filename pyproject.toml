@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "six-axis-ik"
+name = "arm-kinematics"
 version = "0.1.0"
 description = "Forward and inverse kinematics for 6-axis industrial robots (Product-of-Exponentials, analytic-seeded numeric IK)."
 readme = "README.md"
@@ -20,7 +20,7 @@ classifiers = [
 dependencies = ["numpy>=1.20", "scipy>=1.7"]
 
 [project.urls]
-Homepage = "https://github.com/Rtiming/six-axis-ik"
+Homepage = "https://github.com/Rtiming/arm-kinematics"
 
 [project.optional-dependencies]
 test = ["pytest>=7.0"]
